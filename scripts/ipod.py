@@ -80,8 +80,7 @@ def download_song(song: Song,
                                     ],
                 "outtmpl": output_path,
                 "js_runtimes": {"node": {"path": str(node_path)}},
-                "noplaylist": True,
-                "ignoreerrors": True
+                "noplaylist": True
                 }
 
     if quiet:
@@ -109,7 +108,8 @@ if __name__ == "__main__":
     playlist_file_names = []
     for playlist_file_name in os.listdir(PLAYLISTS_PATH):
         if playlist_file_name.endswith(".csv"):
-            playlist_file_names.append(playlist_file_name)
+            if playlist_file_name not in os.listdir(MUSIC_PATH):
+                playlist_file_names.append(playlist_file_name)
 
     for playlist_file_name in playlist_file_names:
         playlist_songs = get_songs_from_playlist(playlist_file_name)
