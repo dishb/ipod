@@ -30,14 +30,14 @@ export function Player() {
   const [mediaDuration, setMediaDuration] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
 
-  const playlist =
-    library?.find((item) => item.name === playlistName) ?? null;
+  const playlist = library?.find((item) => item.name === playlistName) ?? null;
   const track: Track | null = playlist?.tracks[index] ?? null;
   const duration =
     mediaDuration != null && Number.isFinite(mediaDuration)
       ? mediaDuration
       : (track?.duration ?? 0);
-  const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const progress =
+    duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   useEffect(() => {
     let cancelled = false;
@@ -145,7 +145,7 @@ export function Player() {
       <div className="absolute top-8 left-8">
         <select
           aria-label="Playlist"
-          className="border border-[#3a3a3a] bg-transparent px-3 py-2 text-sm outline-none disabled:opacity-40"
+          className="border border-[#3a3a3a] bg-transparent px-3 py-2 text-sm outline-none disabled:opacity-40 appearance-none hover:cursor-pointer hover:bg-[#b8b8b8]"
           value={playlistName ?? ""}
           disabled={!library || library.length === 0}
           onChange={(event) => onPlaylistChange(event.target.value)}
@@ -198,15 +198,24 @@ export function Player() {
             </div>
 
             <div className="mt-8 flex items-center justify-center gap-3">
-              <button type="button" className="control" onClick={back}>
+              <button
+                type="button"
+                className="control hover:bg-[#b8b8b8]"
+                onClick={back}
+                disabled={index <= 0}
+              >
                 Back
               </button>
-              <button type="button" className="control" onClick={toggle}>
+              <button
+                type="button"
+                className="control hover:bg-[#b8b8b8]"
+                onClick={toggle}
+              >
                 {playing ? "Pause" : "Play"}
               </button>
               <button
                 type="button"
-                className="control"
+                className="control hover:bg-[#b8b8b8]"
                 onClick={next}
                 disabled={index >= playlist.tracks.length - 1}
               >
@@ -228,7 +237,9 @@ export function Player() {
           if (event.currentTarget.readyState === 0) return;
           setPlaying(false);
         }}
-        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+        onTimeUpdate={(event) =>
+          setCurrentTime(event.currentTarget.currentTime)
+        }
         onLoadedMetadata={(event) => {
           const nextDuration = event.currentTarget.duration;
           setMediaDuration(Number.isFinite(nextDuration) ? nextDuration : null);

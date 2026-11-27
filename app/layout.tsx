@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "ipod",
-  description: "A no nonsense music player.",
+  description: "",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
