@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e6e6e6;
+  --foreground: #3a3a3a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+.control {
+  border: 1px solid #3a3a3a;
+  background: transparent;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #3a3a3a;
+  cursor: pointer;
+}
+
+.control:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.seek {
+  flex: 1;
+  height: 2px;
+  appearance: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.seek:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #3a3a3a;
+}
+
+.seek::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+
+.seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #3a3a3a;
+}
