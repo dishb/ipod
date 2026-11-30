@@ -145,7 +145,7 @@ export function Player() {
       <div className="absolute top-8 left-8">
         <select
           aria-label="Playlist"
-          className="border border-[#3a3a3a] bg-transparent px-3 py-2 text-sm outline-none disabled:opacity-40 appearance-none hover:cursor-pointer hover:bg-[#b8b8b8]"
+          className="border border-[#3a3a3a] bg-transparent px-3 py-2 text-sm outline-none disabled:opacity-40 hover:cursor-pointer hover:bg-[#b8b8b8]"
           value={playlistName ?? ""}
           disabled={!library || library.length === 0}
           onChange={(event) => onPlaylistChange(event.target.value)}
