@@ -65,3 +65,11 @@ body {
   border-radius: 999px;
   background: #3a3a3a;
 }
+
+.lyrics-scroll {
+  scrollbar-width: none;
+}
+
+.lyrics-scroll::-webkit-scrollbar {
+  display: none;
+}
